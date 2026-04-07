@@ -43,7 +43,7 @@ void init() {
 void display() {
     glClear(GL_COLOR_BUFFER_BIT);
 
-    glColor3f(0.9f, 0.95f, 1.0f);
+    glColor3f(rand() % 255, rand() % 255, rand() % 255);
     glBegin(GL_QUAD_STRIP);
     for (int i = 0; i <= GROUND_CHUNKS; i++) {
         float x = (float)i / GROUND_CHUNKS * width;
@@ -53,7 +53,7 @@ void display() {
     }
     glEnd();
 
-    glColor3f(1.0f, 1.0f, 1.0f);
+    glColor3f(rand() % 255, rand() % 255, rand() % 255);
     glBegin(GL_POINTS);
     for (int i = 0; i < MAX_SNOW; i++) {
         glVertex2f(snowflakes[i].x, snowflakes[i].y);
@@ -92,6 +92,7 @@ void reshape(int w, int h) {
 }
 
 int main(int argc, char** argv) {
+    srand(time(NULL));
     glutInit(&argc, argv);
     glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB);
     glutInitWindowSize(width, height);
